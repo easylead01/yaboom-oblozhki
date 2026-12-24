@@ -40,7 +40,7 @@ const ST=['Оранжевая студия','Ночной зал','Утро'],KE
 const $=s=>document.querySelector(s),main=$('main'),[prev,next]=document.querySelectorAll('.ar button');
 const V=Date.now();let s=0,x=0;
 const rows=KEY.map((k,a)=>{const r=document.createElement('div');r.className='row';r.hidden=true;
- r.innerHTML=[1,2,3,4,5,6].map(i=>`<a href="gotovo/${k}/${i}.png" target="_blank"><img src="web/${k}-${i}.webp?${V}" width="828" height="1792" alt="${ST[a]}, обложка ${i}"></a>`).join('');
+ r.innerHTML=[1,2,3,4,'4b',5,6].map(i=>`<a href="gotovo/${k}/${i}.png" target="_blank"><img src="web/${k}-${i}.webp?${V}" width="828" height="1792" alt="${ST[a]}, обложка ${i}"></a>`).join('');
  r.addEventListener('scroll',()=>{if(!r.hidden){x=r.scrollLeft;upd()}},{passive:true});return main.appendChild(r)});
 $('#st').innerHTML=ST.map(t=>`<button>${t}</button>`).join('');
 const tabs=[...$('#st').children];tabs.forEach((b,i)=>b.onclick=()=>show(i));
